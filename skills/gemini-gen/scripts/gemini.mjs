@@ -57,7 +57,7 @@ if (!RENOISE_API_KEY) {
 
 // --- Constants ---
 const MAX_INLINE_SIZE = 20 * 1024 * 1024; // 20MB
-const UPLOAD_ENDPOINT = "https://renoise.ai/api/public/v1/llm/files/upload";
+const UPLOAD_ENDPOINT = "https://www.renoise.ai/api/public/v1/llm/files/upload";
 
 // --- MIME detection ---
 const MIME_MAP = {
@@ -346,7 +346,7 @@ Examples:
     opts.resolution = "medium";
   }
 
-  const endpoint = `https://renoise.ai/api/public/llm/proxy/v1beta/models/${opts.model}:generateContent?key=${RENOISE_API_KEY}`;
+  const endpoint = `https://www.renoise.ai/api/public/llm/proxy/v1beta/models/${opts.model}:generateContent?key=${RENOISE_API_KEY}`;
 
   const parts = await buildParts(opts);
 

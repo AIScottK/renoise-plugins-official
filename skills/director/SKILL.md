@@ -66,7 +66,7 @@ Don't guess — ask. Every detail the user confirms is one fewer reason to regen
 ```bash
 node ${CLAUDE_PLUGIN_ROOT}/skills/renoise-gen/renoise-cli.mjs credit me
 ```
-Estimate: ~300 credits per 15s clip, ~50 per character sheet image. Inform user if budget is tight vs. plan.
+Estimate: ~300 credits per 15s `renoise-2.0` clip (~240 for `renoise-2.0-fast`), ~12 credits per `nano-banana-2` 2k character sheet, ~16 credits per `nano-banana-pro` 2k frame, ~5 credits per `gpt-image-2` 2k poster. Inform user if budget is tight vs. plan.
 
 ---
 
@@ -226,6 +226,21 @@ ffmpeg -i silent.mp4 -i bgm.mp3 -c:v copy -c:a aac -shortest final-with-bgm.mp4
 ```bash
 node ${CLAUDE_PLUGIN_ROOT}/skills/renoise-gen/renoise-cli.mjs credit me
 ```
+
+---
+
+## Optional Advanced Scripts
+
+Helper scripts in `${CLAUDE_PLUGIN_ROOT}/skills/director/scripts/` for music-driven edits, batch generation, storyboard previews, and grid splits. Use them when the workflow calls for it; skip them otherwise.
+
+| Script | Use when |
+|--------|----------|
+| `analyze-beats.py` | Music-driven projects (e.g. the [`mystery-package-4shot`](examples/mystery-package-4shot.md) example). Extracts BPM, beat positions, and section boundaries from audio, then suggests cut points within the 5–15s segment limit. Requires Python 3 with `librosa` installed. |
+| `batch-generate.sh` | Generating many shots from a single `prompts.json`. Sequentially calls `task create`, `task wait`, and `task result` for each entry — easier than orchestrating one-off CLI calls. |
+| `generate-preview.mjs` | After scripting, before generation. Renders a self-contained HTML storyboard preview from `project.json` so you (and the user) can review the cut order, character assignments, and shot mapping in a browser. |
+| `split-grid.sh` | After generating a storyboard grid image (see [`visual-dev.md`](references/visual-dev.md) → Storyboard Grid). Uses ImageMagick to slice an `N×M` grid into per-panel images for use as `ref_image` per shot. |
+
+These are not part of the main workflow — they are optional tools that earn their keep on multi-shot, music-aligned, or storyboard-grid-driven projects.
 
 ---
 

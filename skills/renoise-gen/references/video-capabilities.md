@@ -1,6 +1,6 @@
 # renoise-2.0 Video Model Capabilities
 
-Model reference only. For prompt writing guidance, see `Read ${CLAUDE_SKILL_DIR}/references/prompt-writing.md`.
+Model reference only. For prompt writing guidance, see `Read ${CLAUDE_PLUGIN_ROOT}/skills/director/references/prompt-craft.md`.
 
 ## Model Specs
 
@@ -11,7 +11,7 @@ Model reference only. For prompt writing guidance, see `Read ${CLAUDE_SKILL_DIR}
 | Max duration | 15 seconds |
 | Duration options | Any integer from 5-15s |
 | Resolution | Up to 1080p |
-| Aspect ratio | `1:1`, `16:9`, `9:16` |
+| Aspect ratio | `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `21:9` |
 
 ## Model Reality Check
 

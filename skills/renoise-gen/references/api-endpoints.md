@@ -2,18 +2,27 @@
 
 ## API Endpoints
 
-Base URL: `https://renoise.ai`
+Base URL: `https://www.renoise.ai`
 API Prefix: `/api/public/v1`
 
 All endpoints require `X-API-Key: <api_key>` header.
 
 ### Credits
 
-| Method | Path                                                              | Description                |
-| ------ | ----------------------------------------------------------------- | -------------------------- |
-| GET    | `/api/public/v1/me`                                               | User info + credit balance |
-| GET    | `/api/public/v1/credit/estimate?model=X&duration=Y&hasVideoRef=0` | Cost estimate              |
-| GET    | `/api/public/v1/credit/history?limit=50&offset=0`                 | Credit transactions        |
+| Method | Path                                                                            | Description                |
+| ------ | ------------------------------------------------------------------------------- | -------------------------- |
+| GET    | `/api/public/v1/me`                                                             | User info + credit balance |
+| GET    | `/api/public/v1/credit/estimate?model=X&duration=Y&variant=Z&hasVideoRef=0`     | Cost estimate              |
+| GET    | `/api/public/v1/credit/history?limit=50&offset=0`                               | Credit transactions        |
+
+#### `/credit/estimate` parameters
+
+| Param         | Required for | Values                                | Notes |
+| ------------- | ------------ | ------------------------------------- | ----- |
+| `model`       | always       | e.g. `renoise-2.0`, `gpt-image-2`     | See Models below |
+| `duration`    | video models | integer 5–15                          | Seconds of video |
+| `variant`     | image models | `1k` / `2k` / `4k`                    | **Required for image models.** Without it, the endpoint returns `{"error":"Model pricing not configured","estimatedCredit":null}`. The CLI auto-passes `--resolution` as `variant` for models in its `IMAGE_MODELS` set (see [`renoise-cli.mjs`](../renoise-cli.mjs)). |
+| `hasVideoRef` | optional     | `0` / `1`                             | Affects video pricing when a `ref_video` is attached. |
 
 ### Tasks
 

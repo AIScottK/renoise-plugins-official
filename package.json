@@ -13,10 +13,13 @@
   },
   "files": [
     ".claude-plugin/",
+    ".codex-plugin/",
     "openclaw.plugin.json",
     "index.mjs",
     "hooks/",
     "skills/",
+    "commands/",
+    "src/",
     "README.md"
   ]
 }
